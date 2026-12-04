@@ -35,26 +35,96 @@
             background-color: rgba(255,255,255,.4) !important;
             padding: 2px !important;
         } 
-        </style>
+        <!doctype html>
 
-        <link rel="stylesheet" href="./custom_code/custom.css">
-        <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-        }
-        </style>
         <title>REPARTITION DES SECTEURS D'ACTIVITES PAR REGION AU BURKINA FASO</title>
     </head>
     <body>
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
+           </head>
+    <body>
+
+        <!-- =====================================
+             PARAMETRES DE PERSONNALISATION
+        ====================================== -->
+
+        <script>
+        const configCarte = {
+            structure: "DIRECTION GENERALE DU DEVELOPPEMENT TERRITORIAL",
+            logo: "images/logo-BF.png",
+            titre: "Répartition des secteurs d’activités par région au BURKINA FASO",
+            description: "Visualisation de la répartition des secteurs d’activités par régions du Burkina Faso.",
+            zoneEtude: "Burkina Faso",
+            annee: "2026",
+            source: " BNDT 2012/IGB, DGDT 2023",
+            realisation: "DGDT_2026"
+        };
+        </script>
+
+        <!-- =====================================
+             PANNEAU LATERAL
+        ====================================== -->
+
+        <aside id="sidebar">
+
+            <div class="logo-container">
+                <img id="logoCarte" src="" alt="Logo de la structure">
             </div>
-        </div>
+
+            <div class="sidebar-content">
+
+                <h3 id="nomStructure"></h3>
+
+                <hr>
+
+                <h2 id="titreCarte"></h2>
+
+                <p id="descriptionCarte"></p>
+
+                <div class="informations">
+                    <h4>Informations générales</h4>
+
+                    <p><strong>Zone d'étude :</strong> <span id="zoneEtude"></span></p>
+
+                    <p><strong>Année :</strong> <span id="anneeCarte"></span></p>
+
+                    <p><strong>Source des données :</strong> <span id="sourceCarte"></span></p>
+
+                    <p><strong>Réalisation :</strong> <span id="realisationCarte"></span></p>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =====================================
+             CONTENEUR DE LA CARTE
+        ====================================== -->
+
+        <div id="map"></div>
+
+        <script>
+        // Affichage automatique des informations
+        document.getElementById("logoCarte").src = configCarte.logo;
+        document.getElementById("nomStructure").textContent = configCarte.structure;
+        document.getElementById("titreCarte").textContent = configCarte.titre;
+        document.getElementById("descriptionCarte").textContent = configCarte.description;
+        document.getElementById("zoneEtude").textContent = configCarte.zoneEtude;
+        document.getElementById("anneeCarte").textContent = configCarte.annee;
+        document.getElementById("sourceCarte").textContent = configCarte.source;
+        document.getElementById("realisationCarte").textContent = configCarte.realisation;
+        </script>
+        /* =====================================
+           ACTUALISATION DE LA CARTE LEAFLET
+        ====================================== */
+
+        setTimeout(function () {
+            map.invalidateSize(true);
+        }, 300);
+
+        window.addEventListener('resize', function () {
+            map.invalidateSize(true);
+        });
+
         <script src="resources/qgis2web_expressions.js"></script>
 <script src="resources/proj4.js"></script>
         <script>proj4.defs('EPSG:32630','+proj=utm +zone=30 +datum=WGS84 +units=m +no_defs');</script>
